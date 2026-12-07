@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Medicine Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{{ url_for('home') }}" class="brand">Hospital Medicine Management</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('add_medicine') }}" class="{% if active_page == 'add' %}active{% endif %}">Add Medicine</a>
+                <a href="{{ url_for('view_medicines') }}" class="{% if active_page == 'view' %}active{% endif %}">View Medicines</a>
+                <a href="{{ url_for('search_medicine') }}" class="{% if active_page == 'search' %}active{% endif %}">Search Medicine</a>
+                <a href="{{ url_for('update_stock') }}" class="{% if active_page == 'update' %}active{% endif %}">Update Stock</a>
+                <a href="{{ url_for('delete_medicine') }}" class="{% if active_page == 'delete' %}active{% endif %}">Delete Medicine</a>
+                <a href="{{ url_for('low_stock') }}" class="{% if active_page == 'low_stock' %}active{% endif %}">Low Stock</a>
+                <a href="{{ url_for('inventory_report') }}" class="{% if active_page == 'report' %}active{% endif %}">Inventory Report</a>
+                <a href="{{ url_for('query_practice') }}" class="{% if active_page == 'queries' %}active{% endif %}">Query Practice</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+

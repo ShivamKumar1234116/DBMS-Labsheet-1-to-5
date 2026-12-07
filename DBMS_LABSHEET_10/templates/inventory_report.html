@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Inventory Report | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Medicine Inventory Report (Q12)</h1>
+    <p class="subtitle">Summary metrics and highlights computed from <code>HospitalDB.medicines</code>.</p>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Total Medicines</div>
+            <div class="kpi-value">{{ report.total_medicines }}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Total Stock Units</div>
+            <div class="kpi-value">{{ report.total_stock }}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Low Stock Items (&lt; 30)</div>
+            <div class="kpi-value">{{ report.low_stock_medicines|length }}</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Most Expensive Medicine</div>
+            <div class="kpi-value">
+                {% if report.most_expensive %}
+                    {{ report.most_expensive.name }} (₹{{ report.most_expensive.price }})
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Cheapest Medicine</div>
+            <div class="kpi-value">
+                {% if report.cheapest %}
+                    {{ report.cheapest.name }} (₹{{ report.cheapest.price }})
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <h2>Medicines with Low Stock (&lt; 30 Units)</h2>
+    {% if report.low_stock_medicines %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Stock</th>
+                        <th>Manufacturer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for med in report.low_stock_medicines %}
+                    <tr>
+                        <td>{{ med.medicine_id }}</td>
+                        <td>{{ med.name }}</td>
+                        <td>{{ med.category }}</td>
+                        <td>₹{{ med.price }}</td>
+                        <td><span class="badge badge-low">{{ med.stock }}</span></td>
+                        <td>{{ med.manufacturer }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-success">No low-stock medicines found.</div>
+    {% endif %}
+</div>
+{% endblock %}
+

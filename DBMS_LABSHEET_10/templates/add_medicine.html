@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Add Medicine | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Add New Medicine</h1>
+    <p class="subtitle">Enter medicine details to store a new document in <code>HospitalDB.medicines</code>.</p>
+
+    <form method="POST" action="{{ url_for('add_medicine') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="medicine_id">Medicine ID</label>
+                <input type="number" id="medicine_id" name="medicine_id" placeholder="e.g. 312" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Medicine Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Paracetamol" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" placeholder="e.g. Analgesic" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹)</label>
+                <input type="number" id="price" name="price" step="0.01" min="0" placeholder="e.g. 25" required>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Stock</label>
+                <input type="number" id="stock" name="stock" min="0" placeholder="e.g. 100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="manufacturer">Manufacturer</label>
+                <input type="text" id="manufacturer" name="manufacturer" placeholder="e.g. ABC Pharma" required>
+            </div>
+        </div>
+
+        <div class="section-divider">
+            <h3>Embedded Supplier Information (Optional — Q11)</h3>
+            <p class="subtitle">Fill these fields to attach an embedded <code>supplier</code> document.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="supplier_name">Supplier Name</label>
+                    <input type="text" id="supplier_name" name="supplier_name" placeholder="e.g. Apex Medical Distributors">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplier_phone">Supplier Phone</label>
+                    <input type="text" id="supplier_phone" name="supplier_phone" placeholder="e.g. 9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplier_city">Supplier City</label>
+                    <input type="text" id="supplier_city" name="supplier_city" placeholder="e.g. Dehradun">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Medicine</button>
+    </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete Medicine | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete Medicine</h1>
+    <p class="subtitle">Enter a Medicine ID to remove the corresponding document from <code>HospitalDB.medicines</code> (Q9).</p>
+
+    <form method="POST" action="{{ url_for('delete_medicine') }}" class="inline-form">
+        <div class="form-group">
+            <label for="medicine_id">Medicine ID</label>
+            <input type="number" id="medicine_id" name="medicine_id" placeholder="e.g. 308" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete Medicine</button>
+    </form>
+</div>
+{% endblock %}
+

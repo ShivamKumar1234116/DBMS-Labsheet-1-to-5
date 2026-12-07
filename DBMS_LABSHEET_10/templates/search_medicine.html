@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Search Medicine | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Search Medicine</h1>
+    <p class="subtitle">Search by Medicine ID (exact) or Medicine Name (partial, case-insensitive).</p>
+
+    <form method="GET" action="{{ url_for('search_medicine') }}" class="inline-form">
+        <div class="form-group">
+            <label for="query">Medicine ID or Medicine Name</label>
+            <input type="text" id="query" name="query" value="{{ search_query or '' }}" placeholder="e.g. 301 or Paracetamol" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if search_query %}
+        <hr class="section-divider">
+        {% if medicines %}
+            <h2>Matching Medicines ({{ medicines|length }})</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price (₹)</th>
+                            <th>Stock</th>
+                            <th>Manufacturer</th>
+                            <th>Supplier</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for med in medicines %}
+                        <tr>
+                            <td>{{ med.medicine_id }}</td>
+                            <td>{{ med.name }}</td>
+                            <td>{{ med.category }}</td>
+                            <td>₹{{ med.price }}</td>
+                            <td>{{ med.stock }}</td>
+                            <td>{{ med.manufacturer }}</td>
+                            <td>
+                                {% if med.supplier %}
+                                    {{ med.supplier.name }} ({{ med.supplier.phone }}, {{ med.supplier.city }})
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-error">
+                No medicine found matching "<strong>{{ search_query }}</strong>".
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+

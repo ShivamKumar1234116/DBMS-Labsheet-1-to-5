@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Student Record Management System</h1>
+    <p class="subtitle">
+        MongoDB + Python Flask + PyMongo + HTML/CSS Web Application (Lab Sheet 9 — MCA105P)
+    </p>
+
+    {% if db_connected %}
+        <div class="alert alert-success">
+            {{ status_message }} (Total students in <strong>CollegeDB.students</strong>: {{ student_count }})
+        </div>
+    {% else %}
+        <div class="alert alert-error">
+            {{ status_message }}
+        </div>
+    {% endif %}
+
+    <h2>Application Features</h2>
+    <div class="menu-grid">
+        <a href="{{ url_for('add_student') }}" class="menu-card">
+            <h3>Add Student</h3>
+            <p>Register a new student document in MongoDB (Q3, Q6).</p>
+        </a>
+        <a href="{{ url_for('view_students') }}" class="menu-card">
+            <h3>View Students</h3>
+            <p>Display all student documents in a structured table (Q7).</p>
+        </a>
+        <a href="{{ url_for('search_student') }}" class="menu-card">
+            <h3>Search Student</h3>
+            <p>Look up a student record by Student ID (Q8).</p>
+        </a>
+        <a href="{{ url_for('update_student') }}" class="menu-card">
+            <h3>Update Student</h3>
+            <p>Modify Name, Age, Department, and Marks (Q9).</p>
+        </a>
+        <a href="{{ url_for('delete_student') }}" class="menu-card">
+            <h3>Delete Student</h3>
+            <p>Remove a student document by Student ID (Q10).</p>
+        </a>
+        <a href="{{ url_for('filter_students') }}" class="menu-card">
+            <h3>MongoDB Filter Queries</h3>
+            <p>Filter by department, marks &gt; 75, marks 50–80, and age &gt; 20 (Q11).</p>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
