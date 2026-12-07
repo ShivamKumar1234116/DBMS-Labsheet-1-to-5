@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Hospital Medicine Management System</h1>
+    <p class="subtitle">
+        MongoDB + Python Flask + PyMongo + HTML/CSS Inventory Application (Lab Sheet 10 — MCA105P)
+    </p>
+
+    {% if db_connected %}
+        <div class="alert alert-success">
+            {{ status_message }} (Total medicines in <strong>HospitalDB.medicines</strong>: {{ medicine_count }})
+        </div>
+    {% else %}
+        <div class="alert alert-error">
+            {{ status_message }}
+        </div>
+    {% endif %}
+
+    <h2>Application Modules</h2>
+    <div class="menu-grid">
+        <a href="{{ url_for('add_medicine') }}" class="menu-card">
+            <h3>Add Medicine</h3>
+            <p>Insert new medicine records and optional embedded supplier info (Q2, Q5, Q11).</p>
+        </a>
+        <a href="{{ url_for('view_medicines') }}" class="menu-card">
+            <h3>View Medicines</h3>
+            <p>Display all medicine documents and embedded supplier details (Q6, Q11).</p>
+        </a>
+        <a href="{{ url_for('search_medicine') }}" class="menu-card">
+            <h3>Search Medicine</h3>
+            <p>Find medicine records by Medicine ID or Medicine Name (Q7).</p>
+        </a>
+        <a href="{{ url_for('update_stock') }}" class="menu-card">
+            <h3>Update Stock</h3>
+            <p>Update stock count by Medicine ID and view updated document (Q8).</p>
+        </a>
+        <a href="{{ url_for('delete_medicine') }}" class="menu-card">
+            <h3>Delete Medicine</h3>
+            <p>Remove a medicine record by Medicine ID (Q9).</p>
+        </a>
+        <a href="{{ url_for('low_stock') }}" class="menu-card">
+            <h3>Low Stock</h3>
+            <p>View medicines with stock below 30 units (Q10d, Q13).</p>
+        </a>
+        <a href="{{ url_for('inventory_report') }}" class="menu-card">
+            <h3>Inventory Report</h3>
+            <p>Total count, total stock, low stock list, most expensive &amp; cheapest medicine (Q12).</p>
+        </a>
+        <a href="{{ url_for('query_practice') }}" class="menu-card">
+            <h3>MongoDB Query Practice</h3>
+            <p>Run category, price, stock, manufacturer, and sorting queries (Q10).</p>
+        </a>
+    </div>
+</div>
+{% endblock %}
+

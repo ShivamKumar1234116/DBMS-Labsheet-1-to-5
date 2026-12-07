@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete Student | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete Student Record</h1>
+    <p class="subtitle">Enter a Student ID to remove the corresponding document from <code>CollegeDB.students</code>.</p>
+
+    <form method="POST" action="{{ url_for('delete_student') }}" class="inline-form">
+        <div class="form-group">
+            <label for="student_id">Student ID</label>
+            <input type="number" id="student_id" name="student_id" placeholder="e.g. 105" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete Student</button>
+    </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Search Student | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Search Student by ID</h1>
+    <p class="subtitle">Enter a Student ID to retrieve the student's details from MongoDB.</p>
+
+    <form method="GET" action="{{ url_for('search_student') }}" class="inline-form">
+        <div class="form-group">
+            <label for="student_id">Student ID</label>
+            <input type="number" id="student_id" name="student_id" value="{{ searched_id or '' }}" placeholder="e.g. 101" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if searched_id is not none %}
+        <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e5e7eb;">
+        {% if student %}
+            <h2>Student Details Found</h2>
+            <div class="table-wrapper">
+                <table>
+                    <tbody>
+                        <tr><th>Student ID</th><td>{{ student.student_id }}</td></tr>
+                        <tr><th>Name</th><td>{{ student.name }}</td></tr>
+                        <tr><th>Age</th><td>{{ student.age }}</td></tr>
+                        <tr><th>Gender</th><td>{{ student.gender }}</td></tr>
+                        <tr><th>Department</th><td>{{ student.department }}</td></tr>
+                        <tr><th>Marks</th><td>{{ student.marks }}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-error">
+                No student found with Student ID <strong>{{ searched_id }}</strong>.
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+

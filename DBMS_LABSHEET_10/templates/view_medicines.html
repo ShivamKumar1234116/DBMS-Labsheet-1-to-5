@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}View Medicines | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>All Medicines Inventory</h1>
+    <p class="subtitle">Displaying all documents from <code>HospitalDB.medicines</code>, including embedded supplier details (Q6 &amp; Q11).</p>
+
+    {% if medicines %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine ID</th>
+                        <th>Medicine Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Stock</th>
+                        <th>Manufacturer</th>
+                        <th>Supplier (Embedded Document)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for med in medicines %}
+                    <tr>
+                        <td>{{ med.medicine_id }}</td>
+                        <td>{{ med.name }}</td>
+                        <td>{{ med.category }}</td>
+                        <td>₹{{ med.price }}</td>
+                        <td>
+                            {{ med.stock }}
+                            {% if med.stock < 30 %}
+                                <span class="badge badge-low">Low</span>
+                            {% else %}
+                                <span class="badge badge-ok">OK</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ med.manufacturer }}</td>
+                        <td>
+                            {% if med.supplier %}
+                                <strong>{{ med.supplier.name }}</strong><br>
+                                <small>{{ med.supplier.phone }} | {{ med.supplier.city }}</small>
+                            {% else %}
+                                <small style="color: #6b7280;">Not specified</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('update_stock', medicine_id=med.medicine_id) }}" class="btn btn-secondary btn-sm">Update Stock</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No medicine records found in the database.</div>
+    {% endif %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Update Student | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Update Student Record</h1>
+    <p class="subtitle">First load a student by Student ID, or edit their Name, Age, Department, and Marks directly.</p>
+
+    <form method="GET" action="{{ url_for('update_student') }}" class="inline-form" style="margin-bottom: 1.5rem;">
+        <div class="form-group">
+            <label for="lookup_id">Find Student ID to Update</label>
+            <input type="number" id="lookup_id" name="student_id" value="{{ student.student_id if student else (lookup_id or '') }}" placeholder="e.g. 101" required>
+        </div>
+        <button type="submit" class="btn btn-secondary">Load Student</button>
+    </form>
+
+    {% if lookup_id is not none and not student %}
+        <div class="alert alert-error">No student found with Student ID <strong>{{ lookup_id }}</strong>.</div>
+    {% endif %}
+
+    {% if student %}
+        <form method="POST" action="{{ url_for('update_student') }}">
+            <input type="hidden" name="student_id" value="{{ student.student_id }}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student ID (Read-Only)</label>
+                    <input type="text" value="{{ student.student_id }}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="{{ student.name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="15" max="100" value="{{ student.age }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" value="{{ student.department }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="marks">Marks</label>
+                    <input type="number" id="marks" name="marks" step="0.01" min="0" max="100" value="{{ student.marks }}" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Student</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
+

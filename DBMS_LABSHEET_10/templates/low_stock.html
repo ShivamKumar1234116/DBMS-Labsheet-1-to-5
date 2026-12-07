@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Low Stock | Hospital Medicine Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Low Stock Medicines (&lt; 30 Units)</h1>
+    <p class="subtitle">Medicines having stock less than 30 (<code>db.medicines.find({ stock: { $lt: 30 } })</code>).</p>
+
+    {% if medicines %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Stock</th>
+                        <th>Manufacturer</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for med in medicines %}
+                    <tr>
+                        <td>{{ med.medicine_id }}</td>
+                        <td>{{ med.name }}</td>
+                        <td>{{ med.category }}</td>
+                        <td>₹{{ med.price }}</td>
+                        <td><span class="badge badge-low">{{ med.stock }}</span></td>
+                        <td>{{ med.manufacturer }}</td>
+                        <td>
+                            <a href="{{ url_for('update_stock', medicine_id=med.medicine_id) }}" class="btn btn-primary btn-sm">Restock</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-success">All medicines currently have stock of 30 or more units.</div>
+    {% endif %}
+</div>
+{% endblock %}
+

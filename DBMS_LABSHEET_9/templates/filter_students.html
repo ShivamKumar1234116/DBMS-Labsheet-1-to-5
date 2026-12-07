@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Filter Students | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Part D — MongoDB Filtering Queries (Q11)</h1>
+    <p class="subtitle">Run MongoDB filter queries and view the matching student documents.</p>
+
+    <div class="filter-tabs">
+        <a href="{{ url_for('filter_students', filter='marks_gt_75') }}"
+           class="btn {% if active_filter == 'marks_gt_75' %}btn-primary{% else %}btn-secondary{% endif %}">
+            (b) Marks &gt; 75
+        </a>
+        <a href="{{ url_for('filter_students', filter='marks_50_80') }}"
+           class="btn {% if active_filter == 'marks_50_80' %}btn-primary{% else %}btn-secondary{% endif %}">
+            (c) Marks Between 50 and 80
+        </a>
+        <a href="{{ url_for('filter_students', filter='age_gt_20') }}"
+           class="btn {% if active_filter == 'age_gt_20' %}btn-primary{% else %}btn-secondary{% endif %}">
+            (d) Age &gt; 20
+        </a>
+    </div>
+
+    <form method="GET" action="{{ url_for('filter_students') }}" class="inline-form" style="margin-bottom: 1.5rem;">
+        <input type="hidden" name="filter" value="department">
+        <div class="form-group">
+            <label for="department">(a) Filter by Department</label>
+            <input type="text" id="department" name="department" value="{{ department or '' }}" placeholder="e.g. Computer Science" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Filter Department</button>
+    </form>
+
+    {% if query_description %}
+        <div class="alert alert-info">
+            <strong>Query:</strong> {{ query_description }}<br>
+            <strong>MongoDB Filter:</strong> <code>{{ mongo_query }}</code>
+        </div>
+    {% endif %}
+
+    {% if students is not none %}
+        {% if students %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Department</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.student_id }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.age }}</td>
+                            <td>{{ student.gender }}</td>
+                            <td>{{ student.department }}</td>
+                            <td>{{ student.marks }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">No matching students found for this filter.</div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+
